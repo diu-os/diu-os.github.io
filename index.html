@@ -154,6 +154,15 @@ cd diu-kernel
 git checkout v0.5.1
 cargo test</pre>
 
+    <h2>Re-check a result</h2>
+    <p class="lede">
+      A result exported from DIU OS — a manifest and a CSV — can be checked without the platform:
+      <a href="https://github.com/diu-os/recheck">diu-os/recheck</a> is one Python file, standard library only, Apache-2.0.
+      It recomputes every digest; for Rosenzweig–MacArthur it also solves the model again and recomputes R² and the verdict.
+      On 17 December 2026 an independent programmer re-ran the export of run 929c47f6 this way and got a full match.
+      What a match proves and what it does not: <a href="https://diu-os.com/#/recheck">diu-os.com/#/recheck</a>.
+    </p>
+
     <h2>Contracts</h2>
     <p class="lede">
       <a href="https://github.com/diu-os/diu-contracts">diu-contracts</a> — Arbitrum Stylus on <strong>Sepolia testnet</strong> (MIT).
