@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Navier–Stokes claim — DIU OS</title>
-  <meta name="description" content="A local Lean rebuild of OpenAI’s public Navier–Stokes artifact. No GitHub Actions run. The Clay case stays inconclusive.">
+  <title>Navier–Stokes claim map — DIU OS</title>
+  <meta name="description" content="A map of who did what in OpenAI’s public Navier–Stokes claim. A review of procedure, not a verdict. Facts as of 19 Sep 2026.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=IBM+Plex+Sans:wght@200;400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -26,6 +26,8 @@
     h2 { font-weight: 700; font-size: 1.15rem; margin: 2.2rem 0 0.75rem; }
     p { margin: 0.6rem 0; }
     .lede { color: var(--muted); }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; color: var(--muted); margin-top: 2rem; }
+    .procedure { font-weight: 700; }
     .card { background: var(--surface); border: 1px solid var(--border); padding: 0.9rem 1rem; margin: 0.6rem 0; }
     .mono, code, pre { font-family: "JetBrains Mono", monospace; }
     pre { background: var(--surface); border: 1px solid var(--border); padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.78rem; font-weight: 400; margin: 0.75rem 0; }
@@ -40,7 +42,7 @@
       <nav>
         <a class="brand" href="index.html">DIU OS</a>
         <ul>
-          <li><a href="https://diu-os.com/#/claims/navier-stokes">Full record</a></li>
+          <li><a href="https://diu-os.com/#/claims/navier-stokes">Full map</a></li>
           <li><a href="https://github.com/diu-os/manifesto">Manifesto</a></li>
           <li><a href="https://diu-os.com/#/about">Constitution</a></li>
         </ul>
@@ -48,16 +50,24 @@
     </div>
   </header>
   <main class="wrap">
-    <h1>Navier–Stokes, 8 September 2026</h1>
+    <p class="kicker">Claim map · facts as of 19 Sep 2026, not rechecked since</p>
+    <h1 style="margin-top: 0.6rem;">Navier–Stokes, 8 September 2026</h1>
+    <p class="procedure">
+      This page maps who checked what in a public claim. It is a review of procedure, not a verdict.
+      DIU OS does not check mathematical proofs, and it does not judge this one.
+    </p>
     <p class="lede">
       OpenAI published a note and a Lean formalization that it says establishes Clay statements C and D.
-      DIU OS rebuilt that public artifact on one pinned revision.
-      The case stays <strong>inconclusive</strong>. A status on one layer is not the status of the case.
+      The rebuild recorded below used the Lean toolchain and repository published with the claim.
     </p>
+    <div class="card">
+      <p class="mono" style="font-size: 0.75rem; color: var(--muted); margin: 0;">L-F · Recognition</p>
+      <p style="font-weight: 700;">Open. No institution has decided on this claim.</p>
+      <p class="lede" style="font-size: 0.9rem;">A named commit, a successful rebuild, or a derivable Lean name does not transfer to the Clay statement, to recognition, or to credit.</p>
+    </div>
 
     <h2>Why this page exists</h2>
     <p>
-      DIU OS uses the tools OpenAI published with this claim: Lean 4, Lake, and the public repository.
       The page does not set out to refute the proof, and it does not adopt the headline.
     </p>
     <p>
@@ -67,7 +77,6 @@
     </p>
     <p>
       A gene is where that rule becomes an object someone else can rerun: the equation, the source, what the model leaves out, and one check.
-      This record is the same discipline applied to a claim we did not write.
       <a href="https://diu-os.com/#/about">Constitution §1.1 and §1.2</a>.
     </p>
 
@@ -76,7 +85,6 @@
       The Clay problem, in Charles Fefferman’s
       <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">official statement</a>,
       asks for a proof of one of four alternatives. Any one of them meets the problem as written.
-      An external force does not make C or D a different problem: the statement lists them.
     </p>
     <div class="card"><strong>(A) Whole space, no external force.</strong> A smooth solution with finite energy exists for all time.</div>
     <div class="card"><strong>(B) Periodic torus, no external force.</strong> A smooth solution exists for all time.</div>
@@ -84,25 +92,25 @@
     <div class="card"><strong>(D) Periodic torus, a smooth force is allowed.</strong> There exist smooth periodic data and a smooth force for which no global smooth solution exists.</div>
     <p class="lede">
       The independent challenge text
-      (<a href="https://github.com/google-deepmind/formal-conjectures/blob/1cbcb19ad0a0b0e0833abd7529c3cb794e721e8c/FormalConjectures/Millennium/NavierStokes.lean">Google DeepMind, pin 1cbcb19a</a>)
-      says the same thing in Lean. On that pin, A and B still carry <span class="mono">sorry</span> and are marked research-open.
+      (<a href="https://github.com/google-deepmind/formal-conjectures/blob/1cbcb19ad0a0b0e0833abd7529c3cb794e721e8c/FormalConjectures/Millennium/NavierStokes.lean">Google DeepMind, commit 1cbcb19a</a>)
+      says the same thing in Lean. On that commit, A and B still carry <span class="mono">sorry</span> and are marked research-open.
       OpenAI’s repository also contains a finite-time singularity for the Euler equation, which has no viscosity.
       Euler is not one of the four Navier–Stokes statements.
     </p>
     <p class="lede">
-      The analytical note describes a fluid that starts at rest, under a smooth force, with kinetic energy staying finite, while the maximum speed becomes unbounded as time approaches 1.
+      The analytical note describes a fluid that starts at rest, under a smooth force that vanishes outside a bounded region, with kinetic energy staying finite, while the maximum speed becomes unbounded as time approaches 1.
       The authors assign the whole-space result to C and the periodic corollary to D.
       This page does not re-derive that construction.
     </p>
 
-    <h2>How the check was run</h2>
+    <h2>How the rebuild was run</h2>
     <ol>
       <li>
-        <strong>Pin the bytes.</strong>
+        <strong>Name the commit.</strong>
         Checkout <span class="mono">f9e8bc5b38b6e212696e8a30e3e91517af887bbd</span>.
         Toolchain <a href="https://github.com/leanprover/lean4/releases/tag/v4.34.0-rc2">leanprover/lean4:v4.34.0-rc2</a>.
         Mathlib <a href="https://github.com/leanprover-community/mathlib4/commit/85e3a25e006c35636f0e53b0e9296caca2685bc0">85e3a25e006c35636f0e53b0e9296caca2685bc0</a>.
-        The challenge citation one commit behind this pin is <span class="mono">8937a8f4cbc7abaab5e9e97d1cc7f5d2319d9538</span>.
+        The commit cited by the challenge, one commit behind it, is <span class="mono">8937a8f4cbc7abaab5e9e97d1cc7f5d2319d9538</span>.
       </li>
       <li>
         <strong>Read the sources before trusting a grep.</strong>
@@ -134,10 +142,10 @@
     <p>
       The rebuild did not call a language model. No token count was measured, and none is reported.
       Announced figures for agents and tokens are the authors’ statement.
-      The repository has no trace of them, so they are not entered here as a result of this check.
+      The repository has no trace of them, so they are not entered here as a result of this rebuild.
     </p>
 
-    <h2>What the kernel printed</h2>
+    <h2>What the Lean kernel printed</h2>
     <pre>NavierStokes.Comparator.navier_stokes_breakdown_R3
   axioms: propext, Classical.choice, Quot.sound
 NavierStokes.Comparator.navier_stokes_breakdown_periodic
@@ -154,15 +162,15 @@ Euler.exists_compact_smooth_euler_singularity
     <h2>Where the code is, and where it is not</h2>
     <p>
       The Lean sources stay in
-      <a href="https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd">openai/NavierStokesAndEuler at this pin</a>.
+      <a href="https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd">openai/NavierStokesAndEuler at this commit</a>.
       This site does not copy them.
     </p>
     <p>
-      There is <strong>no GitHub Actions run</strong> and no GitHub Release of this check.
-      The builder log was a local file and is not retained.
+      There is <strong>no GitHub Actions run</strong> and no GitHub Release of this rebuild.
+      The builder log was a local file. The log was not retained, so this record rests on the operator’s word.
       A run number that does not exist is not evidence.
     </p>
-    <p class="lede">A third party repeats the rebuild from the public pin:</p>
+    <p class="lede">A third party repeats the rebuild from the public commit:</p>
     <pre>git clone https://github.com/openai/NavierStokesAndEuler.git
 cd NavierStokesAndEuler
 git checkout f9e8bc5b38b6e212696e8a30e3e91517af887bbd
@@ -171,18 +179,18 @@ lake build NavierStokes Euler</pre>
     <h2>What stays open</h2>
     <ul>
       <li>Whether the Lean statement is Fefferman’s statement. Comparator was not run. That reading needs people, not another exit code.</li>
-      <li>Clay’s recognition. The Institute looks after peer-reviewed publication and further community vetting. OpenAI says it does not intend to claim the prize.</li>
+      <li>Clay’s recognition. The Institute looks after peer-reviewed publication and further community vetting.</li>
       <li>Credit, private sessions, and the search trace. Those records are not in the repository. Nature reported the dispute on <a href="https://www.nature.com/articles/d41586-026-02910-w">17 September 2026</a>.</li>
     </ul>
     <p>
-      The layer-by-layer vector, including what 8Braid and others published, is on
+      The layer-by-layer map, including what 8Braid and others published, is on
       <a href="https://diu-os.com/#/claims/navier-stokes">diu-os.com/#/claims/navier-stokes</a>.
     </p>
 
     <h2>Sources</h2>
     <ul>
       <li><a href="https://openai.com/index/navier-stokes-solution/">OpenAI, 8 Sep 2026</a></li>
-      <li><a href="https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd">Repository at the reviewed pin</a></li>
+      <li><a href="https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd">Repository at the reviewed commit</a></li>
       <li><a href="https://www.nature.com/articles/d41586-026-02842-5">Nature, 8 Sep 2026</a></li>
       <li><a href="https://www.nature.com/articles/d41586-026-02910-w">Nature, 17 Sep 2026</a></li>
       <li><a href="https://www.claymath.org/millennium-problems/navier-stokes-equation/">Clay Mathematics Institute</a></li>
